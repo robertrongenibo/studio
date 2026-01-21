@@ -5,7 +5,7 @@ import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
   name: 'default',
-  title: 'DayOneContentOperations',
+  title: 'Day',
 
   projectId: 'urp5kylf',
   dataset: 'production',
