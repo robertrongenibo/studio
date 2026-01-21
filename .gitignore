@@ -27,7 +27,14 @@
 
 # Dotenv and similar local-only files
 *.local
+.env*
 
+# Build artifacts
+production.tar.gz
+
+# Generated files
+sanity-typegen.json
+schema.json
 
 # Sanity Functions
 functions/**/.env*

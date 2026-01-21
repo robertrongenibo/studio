@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {CalendarIcon} from '@sanity/icons'
+import {DoorsOpenInput} from './components/DoorsOpenInput'
 
 export const eventType = defineType({
   name: 'event',
@@ -24,6 +25,17 @@ export const eventType = defineType({
         .required()
         .error(`Required to generate a page on the website`),   
       hidden: ({document}) => !document?.name,
+      readOnly: ({value, currentUser}) => {
+        // Anyone can set the initial slug
+        if (!value) {
+          return false
+        }
+
+        const isAdmin = currentUser?.roles.some((role) => role.name === 'administrator')
+
+        // Only admins can change the slug
+        return !isAdmin
+      },
     }),
     defineField({
       name: 'eventType',
@@ -45,6 +57,9 @@ export const eventType = defineType({
       type: 'number',
       group: ['details'],
       initialValue: 60,
+      components: {
+        input: DoorsOpenInput
+      }
     }), 
     defineField({
       name: 'venue',
@@ -76,6 +91,21 @@ export const eventType = defineType({
       type: 'array',
       of: [{type: 'block'}],
       group: ['details'],
+    }),
+    defineField({
+      name: 'definition',
+      type: 'string',
+      validation: rule => 
+        rule.required().info('This field is important for...')
+    }),
+    defineField({
+      name: 'summary',
+      type: 'string',
+      validation: rule => 
+        rule
+          .min(100)
+          .max(200)
+          .warning('For consistency, this summary should be between 100-200 characters')
     }),
     defineField({
       name: 'tickets',
